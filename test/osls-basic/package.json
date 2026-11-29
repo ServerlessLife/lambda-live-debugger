@@ -11,9 +11,9 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "osls": "^4.5.0"
+    "osls": "^4.10.0"
   },
   "dependencies": {
-    "@aws-sdk/client-sts": "^3.1164.0"
+    "@aws-sdk/client-sts": "^3.1179.0"
   }
 }
