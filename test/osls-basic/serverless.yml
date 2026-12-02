@@ -3,7 +3,7 @@ frameworkVersion: '4'
 
 provider:
   name: aws
-  runtime: nodejs24.x
+  runtime: nodejs26.x
   region: eu-west-1
 
 functions:

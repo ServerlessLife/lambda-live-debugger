@@ -9,7 +9,7 @@
     "destroy": "sam delete --config-env test --no-prompts"
   },
   "devDependencies": {
-    "@tsconfig/node24": "^24.0.6",
+    "@tsconfig/node26": "^26.0.2",
     "@types/aws-lambda": "^8.10.164"
   },
   "dependencies": {

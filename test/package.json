@@ -15,6 +15,6 @@
   },
   "dependencies": {
     "@aws-sdk/client-iam": "^3.1179.0",
-    "@tsconfig/node24": "^24.0.6"
+    "@tsconfig/node26": "^26.0.2"
   }
 }
