@@ -222,7 +222,7 @@ async function deployLayer() {
       ZipFile: layerContent,
     },
     //CompatibleArchitectures: ['x86_64', 'arm64'],
-    //CompatibleRuntimes: ['nodejs18.x', 'nodejs20.x', 'nodejs22.x', 'nodejs24.x'],
+    //CompatibleRuntimes: ['nodejs18.x', 'nodejs20.x', 'nodejs22.x', 'nodejs24.x', 'nodejs26.x'],
   });
 
   const response = await getLambdaClient().send(publishLayerVersionCommand);

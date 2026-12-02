@@ -11,7 +11,7 @@
   },
   "devDependencies": {
     "@types/node": "26.6.11",
-    "@tsconfig/node24": "^24.0.6",
+    "@tsconfig/node26": "^26.0.2",
     "aws-cdk": "2.1149.0",
     "ts-node": "^10.9.2",
     "typescript": "~6.0.3",

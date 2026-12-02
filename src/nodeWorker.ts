@@ -115,6 +115,60 @@ type WorkerRequest = {
 };
 
 /**
+ * Create the Worker Thread. NODE_OPTIONS comes from the Lambda environment and can
+ * contain per-process options that Node.js does not allow for workers
+ * (the nodejs26.x runtime sets --tls-cipher-list). Those options are removed.
+ * @param workerUrl
+ * @param input
+ * @param env
+ * @returns
+ */
+function createWorker(
+  workerUrl: URL,
+  input: WorkerRequest,
+  env: { [key: string]: string | undefined },
+): MyWorker {
+  // each retry removes at least one option
+  for (;;) {
+    try {
+      return new Worker(workerUrl, {
+        env,
+        execArgv: ['--enable-source-maps'],
+        workerData: input,
+        stderr: true,
+        stdin: true,
+        stdout: true,
+        //type: "module",
+      });
+    } catch (err: any) {
+      const nodeOptions = env.NODE_OPTIONS;
+      if (err?.code !== 'ERR_WORKER_INVALID_EXEC_ARGV' || !nodeOptions) {
+        throw err;
+      }
+
+      // message: "... --tls-cipher-list= is not allowed in NODE_OPTIONS"
+      const notAllowed = [
+        ...String(err.message).matchAll(/(--[\w-]+)=? is not allowed/g),
+      ].map((m) => m[1]);
+      const options = nodeOptions.split(/\s+/).filter(Boolean);
+      let allowed = options.filter(
+        (o) => !notAllowed.some((n) => o === n || o.startsWith(`${n}=`)),
+      );
+      if (allowed.length === options.length) {
+        // could not determine which option is invalid
+        allowed = ['--enable-source-maps'];
+        if (nodeOptions === allowed[0]) throw err;
+      }
+
+      env = { ...env, NODE_OPTIONS: allowed.join(' ') };
+      Logger.verbose(
+        `[Function ${input.functionId}] [Worker ${input.workerId}] NODE_OPTIONS not allowed in a worker thread were removed. Using: ${env.NODE_OPTIONS}`,
+      );
+    }
+  }
+}
+
+/**
  * Start a new Node.js Worker Thread
  * @param input
  * @returns
@@ -130,18 +184,10 @@ function startWorker(input: WorkerRequest) {
     path.resolve(path.join(getModuleDirname(), `./nodeWorkerRunner.mjs`)),
   ).href;
 
-  const worker: MyWorker = new Worker(new URL(workerPath), {
-    env: {
-      ...input.environment,
-      IS_LOCAL: 'true',
-      LOCAL_PROJECT_DIR: localProjectDir,
-    },
-    execArgv: ['--enable-source-maps'],
-    workerData: input,
-    stderr: true,
-    stdin: true,
-    stdout: true,
-    //type: "module",
+  const worker: MyWorker = createWorker(new URL(workerPath), input, {
+    ...input.environment,
+    IS_LOCAL: 'true',
+    LOCAL_PROJECT_DIR: localProjectDir,
   });
 
   worker.stdout.on('data', (data: Buffer) => {

@@ -18,7 +18,7 @@
     "@types/aws-lambda": "^8.10.164"
   },
   "dependencies": {
-    "@tsconfig/node24": "^24.0.6",
+    "@tsconfig/node26": "^26.0.2",
     "@aws-sdk/client-sts": "^3.1179.0"
   }
 }
