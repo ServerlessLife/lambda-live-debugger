@@ -20,7 +20,7 @@
     "typescript": "~6.0.3"
   },
   "dependencies": {
-    "@aws-sdk/client-sts": "^3.1179.0",
+    "@aws-sdk/client-sts": "^3.1185.0",
     "aws-cdk-lib": "2.278.0",
     "constructs": "^10.8.1",
     "source-map-support": "^0.5.21"
