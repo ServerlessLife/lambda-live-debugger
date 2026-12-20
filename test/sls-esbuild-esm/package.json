@@ -14,11 +14,11 @@
   "devDependencies": {
     "esbuild": "^0.28.2",
     "serverless": "^3.38.0",
-    "serverless-esbuild": "^1.59.4",
-    "@types/aws-lambda": "^8.10.164"
+    "serverless-esbuild": "^1.60.6",
+    "@types/aws-lambda": "^8.10.165"
   },
   "dependencies": {
     "@tsconfig/node26": "^26.0.2",
-    "@aws-sdk/client-sts": "^3.1179.0"
+    "@aws-sdk/client-sts": "^3.1194.0"
   }
 }
