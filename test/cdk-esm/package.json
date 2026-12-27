@@ -12,15 +12,15 @@
   },
   "devDependencies": {
     "@tsconfig/node26": "^26.0.2",
-    "@types/aws-lambda": "^8.10.165",
+    "@types/aws-lambda": "^8.10.166",
     "@types/node": "26.6.12",
-    "aws-cdk": "2.1151.0",
+    "aws-cdk": "2.1152.0",
     "ts-node": "^10.9.2",
     "tsx": "^4.23.16",
     "typescript": "~6.0.3"
   },
   "dependencies": {
-    "@aws-sdk/client-sts": "^3.1194.0",
+    "@aws-sdk/client-sts": "^3.1197.0",
     "aws-cdk-lib": "2.279.0",
     "constructs": "^10.8.1",
     "source-map-support": "^0.5.21"
